@@ -59,9 +59,9 @@ HouseAge = st.number_input("House Age (years)", min_value=1, max_value=100, valu
 AveRooms = st.number_input("Average Rooms per Household", min_value=1.0, max_value=15.0, value=6.0, step=0.1)
 AveBedrms = st.number_input("Average Bedrooms per Household", min_value=0.5, max_value=5.0, value=1.0, step=0.1)
 Population = st.number_input("Population of the area", min_value=100, max_value=50000, value=1000, step=100)
-# AveOccup = st.number_input("Average Occupancy (people per household)", min_value=1.0, max_value=10.0, value=3.0, step=0.1)
-# Latitude = st.number_input("Latitude", min_value=32.0, max_value=42.0, value=34.19, step=0.01)
-# Longitude = st.number_input("Longitude", min_value=-125.0, max_value=-114.0, value=-118.43, step=0.01)
+AveOccup = st.number_input("Average Occupancy (people per household)", min_value=1.0, max_value=10.0, value=3.0, step=0.1)
+Latitude = st.number_input("Latitude", min_value=32.0, max_value=42.0, value=34.19, step=0.01)
+Longitude = st.number_input("Longitude", min_value=-125.0, max_value=-114.0, value=-118.43, step=0.01)
 
 # Predict button
 if st.button("🔮 Predict Price"):
@@ -71,12 +71,12 @@ if st.button("🔮 Predict Price"):
     st.success(f"🏠 Predicted House Price: {round(predicted_price[0], 2)} ($100k units)")
 
 # ===============================
-# 3. Feature Importance Chart
+# 3. Feature Importance Chart askppon asmfoin 
 # ===============================
 st.subheader("📊 Feature Importance")
 
 importances = model.feature_importances_
-importance_df = pd.DataFrame({
+importance_df = pd.DataFrame({ 
     "Feature": feature_names,
     "Importance": importances
 }).sort_values(by="Importance", ascending=True)
@@ -84,6 +84,8 @@ importance_df = pd.DataFrame({
 # Plot bar chart
 fig, ax = plt.subplots()
 ax.barh(importance_df["Feature"], importance_df["Importance"], color="skyblue")
-ax.set_xlabel("Importance")
-ax.set_title("Feature Importance in House Price Prediction")
+ax.set_xlabel("Importance") 
+ax.set_title("Feature Importance in House Price Prediction")    
 st.pyplot(fig)
+
+ 
